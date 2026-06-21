@@ -1,0 +1,510 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+  scrollbar-color: #ababab transparent;
+  scrollbar-width: thin;
+}
+
+/* Для WebKit (Chrome, Electron) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #ababab;
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #8a8a8a;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+body {
+  background: #000000;
+  color: #fff;
+  /* background-color: rgb(255, 255, 255);
+  color: black; */
+  /* font-family: "Roboto Condensed", sans-serif; */
+  font-family: "Roboto", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 0;
+  margin: 0;
+  transition: .3s;
+  overflow: auto;
+}
+
+:root {
+  --max-grid-column: 5;
+  --min-card-width: 314px;
+}
+
+html, body {
+  scrollbar-width: thin;
+  scrollbar-color: hsla(0, 0%, 100%, 0.15) rgba(28, 28, 28, 0.15);
+}
+
+.kp-loader {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff00;
+}
+
+.kp-loader_welcome {
+  position: absolute;
+  width: calc(100% - 200px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff00;
+}
+
+.kp-loader-circle {
+  width: 10px;
+  height: 10px;
+  border: 1px solid transparent;
+  border-top: 2px solid #a1a1a1;
+  border-radius: 50%;
+  animation: kp-spin 0.7s linear infinite;
+}
+
+@keyframes kp-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.welcome {
+  position: relative;
+  width: calc(100%);
+  height: calc(100vh - 70px);
+  padding: 10px;
+  margin-right: 10px;
+  overflow-y: auto;
+  background-color: #121212;
+  border-radius: 5px;
+}
+
+.profile {
+  position: relative;
+  width: calc(100%);
+  height: calc(100vh - 70px);
+  padding: 10px;
+  margin-right: 10px;
+  overflow-y: auto;
+  background-color: #121212;
+  border-radius: 5px;
+}
+
+.profile-info {
+  margin: 20px;
+  margin-top: 20px;
+  margin-left: 20px;
+  margin-right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-info-blok-1 {
+  width: calc(100%);
+  border-radius: 20px;
+}
+
+.profile-banner {
+  aspect-ratio: 28 / 9;
+  overflow: hidden;
+  object-fit: cover;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 50%;
+  max-height: 35vh;
+  width: 100%;
+  border-radius: 5px;
+}
+
+.profile-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: linear-gradient(180deg, #202020 0%, #1F2D29 100%);
+}
+
+.profile_avatar_status {
+  position: relative;
+  top: -32.5px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.profile-avatar {
+  position: relative;
+  width: 125px;
+  height: 125px;
+  background-size: cover;
+  background-position: 50%;
+  background-repeat: no-repeat;
+  border-radius: 50%;
+  outline: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  margin-left: 80px;
+}
+
+.profile-avatar .ramka {
+  position: absolute;
+  width: 125%;
+  height: 125%;
+  border-radius: 0;
+}
+
+.profile-avatar-image {
+  width: 125px;
+  height: 125px;
+  min-width: 125px;
+  min-height: 125px;
+  border: 10px solid #121212;
+}
+
+.profile-avatar img {
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile_user_info {
+  margin-left: 30px;
+}
+
+.profile_main_user_info_username {
+  display: flex;
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  transition: .3s;
+  font-family: "Roboto", sans-serif;
+}
+
+.profile_main_user_info_email {
+  margin: 0;
+  font-size: 12px;
+  margin-top: 5px;
+  font-weight: 500;
+  color: #bbb;
+}
+
+.title_profile_main_user_info_description {
+  margin-top: 50px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.profile_main_user_info_description {
+  margin: 0;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #bbb;
+  font-family: "Roboto", sans-serif;
+}
+
+.achievements-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 16px;
+  margin-top: 25px;
+}
+
+/* УБИРАЕМ flex — он здесь не нужен */
+.achievements-list > * {
+  box-sizing: border-box;
+}
+
+.frame-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.achievement-container {
+  position: relative;
+  width: 100%;
+}
+
+.achievement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 7px 12px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  background: #292929;
+  margin-top: 10px;
+}
+
+.badges_item_placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* квадрат */
+  border-radius: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: rgba(0, 0, 0, 0.48);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.badges_item_placeholder svg {
+  margin-right: 20px;
+}
+
+.badges_item_placeholder_emoji_and_date {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.badges_item_placeholder_emoji {
+  font-size: 40px;
+  text-align: center;
+  width: 100%;
+}
+
+.badges_item_placeholder_date {
+  color: #8d8d8d;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.badges_item_placeholder_title_and_description {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.badges_item_placeholder_title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+  padding: 0px 5px;
+}
+
+.badges_item_placeholder_description {
+  font-size: 12px;
+  font-weight: 600;
+  color: #b2b2b2;
+}
+
+.profile .profile-info .frames-list {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+}
+
+.profile .profile-info .frames-list .frame {
+  position: relative;
+  height: 80px;
+  background: rgba(0, 0, 0, 0.486);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  gap: 20px;
+}
+
+.profile .profile-info .frames-list .frame .frame-image {
+  width: 64px;
+  height: 64px;
+  background-size: cover;
+  background-position: 50%;
+  z-index: 2;
+}
+
+.frame-buttons {
+  z-index: 2;
+}
+
+.frame-hover-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  filter: blur(80px);
+  z-index: 1;
+}
+
+.profile .profile-info .frames-list .frame span {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0px;
+  text-align: center;
+}
+
+.profile .profile-info .frames-list .frame p {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: start;
+  color: #bbb;
+  margin: 0;
+}
+
+.profile .profile-info .frames-list .frame button {
+  color: #000;
+  font-weight: 600;
+  width: 35px;
+  height: 35px;
+  border-radius: 50px;
+  outline: none;
+  border: none;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.span-frames-list {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+  background-color: rgba(102, 102, 102, 0.2);
+  width: fit-content;
+  padding: 0 16px;
+  height: 34px;
+  border-radius: 5px;
+}
+
+.character_counter  {
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 15px;
+  color: #8d8d8d;
+}
+
+.profile-block-2 {
+  margin-top: 50px;
+  width: calc(100% - 40px);
+  padding: 20px;
+  border-radius: 20px;
+  height: fit-content;
+}
+
+.favorite-anime-showcase {
+  margin-top: 50px;
+}
+
+.favorite-anime-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  height: 240px;
+  justify-content: center;
+}
+
+.favorite-anime-fan {
+  position: relative;
+  width: 300px;  /* шире для раскрытия */
+  height: 150px; /* чуть ниже, постеры растут вверх */
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  perspective: 1000px; /* 3D эффект */
+}
+
+.fan-poster {
+  position: absolute;
+  bottom: 0;
+  width: 120px;   /* размер постеров */
+  height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  transform-origin: bottom center;
+  transform: rotate(calc(20deg - 20deg * var(--i))); /* угол веера */
+  transition: transform 0.3s ease, z-index 0.3s;
+  z-index: calc(10 + var(--i));
+  cursor: pointer;
+}
+
+/* 📜 СПИСОК НАЗВАНИЙ */
+.favorite-anime-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 300px;
+}
+
+.favorite-anime-title {
+  border-radius: 50px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.favorite-anime-showcase .empty {
+  opacity: 0.6;
+  font-size: 14px;
+  text-align: center;
+}
+
+.clear-favorites-btn {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: .3s;
+  background-color: rgba(102, 102, 102, 0.2);
+  width: fit-content;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 0 16px;
+  height: 44px;
+  border-radius: 50px;
+}

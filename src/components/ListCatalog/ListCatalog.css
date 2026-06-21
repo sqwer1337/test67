@@ -1,0 +1,88 @@
+:root {
+  --min-card-width: 250px;
+}
+
+/* Контейнер */
+.ListCatalog {
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Заголовок */
+.ListCatalog_header {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: #fff;
+  display: flex;
+  padding-left: 15px;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  border-radius: 50px;
+}
+
+/* GRID — как episodes-list */
+.ListCatalog_grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(var(--min-card-width), 1fr)
+  );
+  padding: 10px;
+  gap: 16px;
+  justify-content: start;
+  width: calc(100%);
+  border-radius: 20px;
+  margin-bottom: 50px;
+}
+
+.ListCatalog_grid_history {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(300px, 1fr)
+  );
+  padding: 15px;
+  gap: 16px;
+  justify-content: start;
+  width: calc(100%);
+  border-radius: 20px;
+  margin-bottom: 50px;
+}
+
+/* ITEM — НЕ растягивается */
+.ListCatalog_item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 250 / 139;
+  border-radius: 20px;
+  transition: background-color .3s ease, transform .3s ease;
+}
+
+/* чтобы Item занял карточку */
+.ListCatalog_item > * {
+  width: 100%;
+  height: auto; 
+}
+
+.ListCatalog_item .catalog_item .item:hover {
+  transform: scale(1) !important;
+}
+
+/* только media-блок внутри карточки держит aspect-ratio */
+.ListCatalog_item .catalogCard__media {
+  aspect-ratio: 250 / 139;  /* твоя пропорция */
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  .ListCatalog {
+    margin-left: 0;
+    width: 100%;
+  }
+}

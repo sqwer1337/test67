@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>AniPlay</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        overflow: hidden;
+        font-family: Roboto, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      }
+
+      #root {
+        display: flex;
+        gap: 10px;
+        height: calc(100vh - 60px);
+        overflow-y: auto;
+      }
+
+      /* ===== TitleBar ===== */
+      .titlebar {
+        height: 60px;
+        display: flex;
+        align-items: stretch;
+        color: #fff;
+        user-select: none;
+        font-family: Roboto, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+        background-color: black;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* drag зона */
+      .titlebar__drag {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        -webkit-app-region: drag;
+        app-region: drag;
+      }
+
+      .titlebar__left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      /* всё внутри этого класса кликается */
+      .titlebar__no-drag,
+      .titlebar__no-drag * {
+        -webkit-app-region: no-drag;
+        app-region: no-drag;
+      }
+
+      /* NAV (назад/вперёд/дом) */
+      .titlebar__nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 8px;
+      }
+
+      .nav-icon-btn {
+        border: 0;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        background: none;
+        padding: 0;
+      }
+
+      .nav-icon-btn svg line {
+        transition: 0.3s;
+      }
+
+      .nav-icon-btn:hover svg line {
+        stroke: white;
+      }
+
+      .nav-icon-btn:active {
+        transform: scale(0.98);
+      }
+
+      /* Дом — выделим */
+      .nav-icon-btn--home {
+        width: 43px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: #1f1f1f;
+        transition: 0.3s;
+      }
+
+      .nav-icon-btn--home:hover {
+        background: #2a2a2a;
+      }
+
+      /* controls справа */
+      .titlebar__controls,
+      .titlebar__controls * {
+        -webkit-app-region: no-drag;
+        app-region: no-drag;
+      }
+
+      .titlebar__controls {
+        display: flex;
+      }
+
+      .tb-btn {
+        width: 46px;
+        border: 0;
+        background: transparent;
+        color: #fff;
+        cursor: pointer;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+      }
+
+      .tb-btn:hover {
+        background: #3f3f3f;
+      }
+
+      .tb-btn--close:hover {
+        background: #c42b1c;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Titlebar -->
+    <header class="titlebar" id="titlebar">
+      <div class="titlebar__drag" id="titlebar-drag">
+        <div class="titlebar__left">
+          <div class="titlebar__nav titlebar__no-drag">
+            <button class="nav-icon-btn" id="btn-back" aria-label="Назад" type="button">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <line
+                  y1="-0.75"
+                  x2="8.38537"
+                  y2="-0.75"
+                  transform="matrix(0.707107 -0.707107 0.723854 0.689953 9.00024 12.9294)"
+                  stroke="gray"
+                  stroke-width="1.5"
+                />
+                <line
+                  y1="-0.75"
+                  x2="8.38537"
+                  y2="-0.75"
+                  transform="matrix(0.707107 0.707107 0.723854 -0.689953 9 10.8599)"
+                  stroke="gray"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </button>
+
+            <button class="nav-icon-btn" id="btn-forward" aria-label="Вперёд" type="button">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <line
+                  y1="-0.75"
+                  x2="8.38537"
+                  y2="-0.75"
+                  transform="matrix(-0.707107 -0.707107 -0.723854 0.689953 14.9998 12.9294)"
+                  stroke="gray"
+                  stroke-width="1.5"
+                />
+                <line
+                  y1="-0.75"
+                  x2="8.38537"
+                  y2="-0.75"
+                  transform="matrix(-0.707107 0.707107 -0.723854 -0.689953 15 10.8599)"
+                  stroke="gray"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="titlebar__controls">
+        <button class="tb-btn" id="btn-minimize" aria-label="Свернуть" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <line x1="7" y1="12" x2="17" y2="12" stroke="white" stroke-width="1.5" />
+          </svg>
+        </button>
+
+        <button class="tb-btn" id="btn-maximize" aria-label="Развернуть" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="7.75" y="7.75" width="9.5" height="9.5" stroke="white" stroke-width="1.5" />
+          </svg>
+        </button>
+
+        <button class="tb-btn tb-btn--close" id="btn-close" aria-label="Закрыть" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#FFFFFF">
+            <path
+              d="m336-280-56-56 144-144-144-143 56-56 144 144 143-144 56 56-144 143 144 144-56 56-143-144-144 144Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="content">
+      <div id="root"></div>
+    </div>
+
+    <script>
+      // ===== helpers =====
+      const $ = (id) => document.getElementById(id);
+
+      function goBack() {
+        try {
+          if (window.electronAPI?.navigateBack) return window.electronAPI.navigateBack();
+        } catch {}
+        if (window.history && window.history.back) window.history.back();
+      }
+
+      function goForward() {
+        try {
+          if (window.electronAPI?.navigateForward) return window.electronAPI.navigateForward();
+        } catch {}
+        if (window.history && window.history.forward) window.history.forward();
+      }
+
+      function goHome() {
+        window.location.href = "/welcome";
+      }
+
+      // Обновление иконки кнопки maximize
+      function updateMaximizeIcon(isMaximized) {
+        const btn = $("btn-maximize");
+        if (!btn) return;
+        
+        const svg = btn.querySelector('svg');
+        if (!svg) return;
+        
+        if (isMaximized) {
+          // Иконка восстановления
+          svg.innerHTML = `
+            <rect x="7.75" y="7.75" width="4.5" height="4.5" stroke="white" stroke-width="1.5" />
+            <rect x="11.75" y="11.75" width="4.5" height="4.5" stroke="white" stroke-width="1.5" />
+          `;
+          btn.setAttribute("aria-label", "Восстановить");
+        } else {
+          // Иконка разворачивания
+          svg.innerHTML = `
+            <rect x="7.75" y="7.75" width="9.5" height="9.5" stroke="white" stroke-width="1.5" />
+          `;
+          btn.setAttribute("aria-label", "Развернуть");
+        }
+      }
+
+      // Функция для разворачивания/восстановления окна
+      async function toggleMaximize() {
+        try {
+          // Electron API методы
+          if (window.electronAPI?.toggleMaximize) {
+            await window.electronAPI.toggleMaximize();
+          } 
+          else if (window.electronAPI?.maximizeWindow && window.electronAPI?.unmaximizeWindow) {
+            const isMax = await window.electronAPI.isMaximized?.();
+            if (isMax) {
+              await window.electronAPI.unmaximizeWindow();
+            } else {
+              await window.electronAPI.maximizeWindow();
+            }
+          }
+          else if (window.windowControls?.toggleMaximize) {
+            window.windowControls.toggleMaximize();
+          }
+          // Fallback для браузера
+          else {
+            if (!document.fullscreenElement) {
+              await document.documentElement.requestFullscreen();
+            } else {
+              await document.exitFullscreen();
+            }
+          }
+          
+          setTimeout(() => checkWindowState(), 100);
+        } catch (error) {
+          console.error('Ошибка при разворачивании окна:', error);
+        }
+      }
+
+      // Проверка состояния окна
+      async function checkWindowState() {
+        try {
+          let isMaximized = false;
+          
+          if (window.electronAPI?.isMaximized) {
+            isMaximized = await window.electronAPI.isMaximized();
+          } 
+          else if (window.windowControls?.isMaximized) {
+            isMaximized = await window.windowControls.isMaximized();
+          }
+          else if (document.fullscreenElement) {
+            isMaximized = true;
+          }
+          
+          updateMaximizeIcon(isMaximized);
+        } catch (error) {
+          console.error('Ошибка при проверке состояния:', error);
+        }
+      }
+
+      // ===== init =====
+      (function initTitlebar() {
+        const titlebar = $("titlebar");
+
+        // блокируем dblclick
+        if (titlebar) {
+          titlebar.addEventListener("dblclick", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleMaximize(); // разворачиваем по двойному клику
+          });
+        }
+
+        $("btn-back")?.addEventListener("click", goBack);
+        $("btn-forward")?.addEventListener("click", goForward);
+        $("btn-home")?.addEventListener("click", goHome);
+
+        $("btn-minimize")?.addEventListener("click", () => {
+          try {
+            if (window.windowControls?.minimize) return window.windowControls.minimize();
+            if (window.electronAPI?.minimizeWindow) return window.electronAPI.minimizeWindow();
+          } catch (e) { console.error('Minimize error:', e); }
+        });
+
+        $("btn-maximize")?.addEventListener("click", toggleMaximize);
+
+        $("btn-close")?.addEventListener("click", () => {
+          try {
+            if (window.windowControls?.close) return window.windowControls.close();
+            if (window.electronAPI?.closeWindow) return window.electronAPI.closeWindow();
+          } catch (e) { console.error('Close error:', e); }
+        });
+
+        // Отслеживаем изменения
+        document.addEventListener('fullscreenchange', checkWindowState);
+        window.addEventListener("resize", () => setTimeout(checkWindowState, 50));
+        
+        // Проверяем состояние при загрузке
+        setTimeout(checkWindowState, 100);
+      })();
+    </script>
+  </body>
+</html>

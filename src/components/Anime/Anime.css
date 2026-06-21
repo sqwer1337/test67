@@ -1,0 +1,971 @@
+.anime-wrapper {
+  position: relative;
+  display: flex;
+  gap: 0;                 /* важно: без gap, иначе резайзер “плывёт” */
+  width: 100%;
+}
+
+/* ЛЕВАЯ панель (mb-4) */
+.mb-4 {
+  position: relative;
+  height: calc(100vh - 70px);
+  overflow-y: auto;
+  border-radius: 5px;
+  background-color: #121212;
+
+  flex: 0 0 auto;         /* ширину задаём инлайном через style */
+  min-width: 260px;       /* чтобы контент слева не схлопывался */
+}
+
+/* ПРАВАЯ панель (anime-container) */
+.anime-container {
+  position: relative;
+  height: calc(100vh - 70px);
+  padding: 10px;
+  overflow-y: auto;
+  border-radius: 5px;
+  background-color: #121212;
+
+  flex: 0 0 auto;         /* ширину задаём инлайном через style */
+  min-width: 250px;       /* минимум под твои ограничения */
+  max-width: 342px;       /* максимум под твои ограничения */
+}
+
+/* РЕЗАЙЗЕР */
+.pane-resizer {
+  width: 25px;            /* должно совпадать с RESIZER_PX */
+  flex: 0 0 25px;
+  cursor: col-resize;
+  user-select: none;
+  position: relative;
+
+  /* чтобы можно было тащить даже если рядом есть контент */
+  background: transparent;
+}
+
+.pane-resizer::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  width: 2px;
+  height: calc(100% - 16px);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* увеличиваем “зону захвата” резайзера (удобнее) */
+.pane-resizer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* чуть увеличим "зону захвата", но визуально линия тонкая */
+.pane-resizer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.anime-container-image {
+    position: absolute;
+    object-fit: cover;
+    width: calc(100% - 20px);
+    filter: blur(100px);
+    opacity: 0.7;
+}
+
+.anime-container-poster {
+    position: relative;
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.anime-container-poster img {
+    margin: 15px;
+    margin-bottom: 0px;
+    width: calc(100% - 30px);
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.anime-elt-new {
+    position: relative;
+    max-width: calc(260px - 20px);
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.486);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    gap: 10px;
+}
+
+.anime-elt-new-butt {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    max-width: 40px;
+    max-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50px;
+    cursor: pointer;
+    background-color: rgba(102, 102, 102, 0.2);
+}
+
+.anime-container-info {
+    margin-top: 20px;
+}
+
+.anime-container-info-top-block {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    justify-content: space-between;
+}
+
+.Release .anime-container .title {
+    font-size: 22px;
+    font-weight: 600;
+    width: 80%;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.anime-container-info-butt-bookmark {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.anime_quality {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: #1f1f1f;
+    color: rgb(255, 255, 255);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.anime_status {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background-color: #1f1f1f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.anime_kind {
+    font-size: 15px;
+    font-weight: 800;
+    color: white;
+    border-radius: 5px;
+}
+
+.anime_minimal_age {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background-color: #1f1f1f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.Banner_text .info .description_anime {
+    margin-top: 0px;
+    font-size: 14px;
+    font-weight: 500;
+    overflow: hidden;
+    color: #acacac;
+    max-width: 100%;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    text-align: start;
+}
+
+.episodes-section {
+  position: relative;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.episodes-list {
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 20px);
+  padding: 10px 10px;
+  background: transparent;
+}
+
+/* Один эпизод как строка */
+.episode_item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% - 24px);
+  min-height: 72px;
+  padding: 0px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: .3s;
+  overflow: hidden;
+}
+
+.episode_item:hover {
+  background: #2a2a2a;
+}
+
+/* Номер слева как в списке */
+.episode_index {
+  min-width: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.65);
+  text-align: center;
+}
+
+/* Квадратная обложка */
+.episode_thumb {
+  position: relative;
+  width: 72px;
+  height: 44px;
+  min-width: 48px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #1f1f1f;
+  flex-shrink: 0;
+}
+
+.episode_preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* убираем старые оверлеи */
+.blur_shadow,
+.blur_shadow_hover {
+  display: none;
+}
+
+.episode_info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  width: auto;
+  position: static;
+}
+
+.episode_text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.episode_name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.episode_number {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.episode_duration {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  height: auto;
+  width: auto;
+}
+
+.translation-selector {
+    display: flex;
+    align-items: center;
+}
+
+.translation-selector label {
+    font-size: 16px;
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+.custom-select {
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 800;
+  width: fit-content;
+  background: rgb(255, 255, 255);
+  color: rgb(0, 0, 0);
+  border-radius: 50px;
+  min-height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  transition: all .3s;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.custom-select:hover {
+  background-color: rgb(189, 189, 189);
+}
+
+.custom-select .arrow {
+  transition: transform .3s;
+}
+
+.custom-select .arrow.open {
+  transform: rotate(180deg);
+}
+
+.back-custom-select-dropdown {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.custom-select-dropdown {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    height: auto;
+    max-height: 500px;
+    width: 300px;
+    overflow-x: hidden;
+    transform: translate(-50%, -50%);
+    background: #353535;
+    border-radius: 5px;
+    padding: 15px 0;
+    z-index: 1111;
+}
+
+.custom-select-dropdown_header {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background-color: rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.custom-option {
+    padding: 15px 16px;
+    cursor: pointer;
+    transition: background .2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.custom-option:nth-child(2) {
+    margin-top: 50px;
+}
+
+.custom-option span {
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.custom-option-active-4k {
+    font-size: 12px;
+    padding: 3px 6px;
+    border-radius: 50px;
+    color: black;
+    background-color: #ffffff;
+}
+
+.custom-option p {
+    font-size: 12px;
+    font-weight: 800;
+    color: #9e9e9e;
+    margin: 0;
+}
+
+.custom-option:hover {
+  background-color: rgba(102, 102, 102, 0.2);
+}
+
+.custom-option.active {
+  background-color: rgba(102, 102, 102, 0.2);
+}
+
+
+.sup_panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sup_panel .input {
+  position: relative;
+  width: 100%;
+}
+
+.sup_panel .input svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.sup_panel .input input {
+  padding: 0 16px 0 42px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.1);
+  font-family: "Roboto", sans-serif;
+  color: white;
+  border-radius: 50px;
+  border: none;
+  outline: none;
+  min-height: 40px;
+}
+
+.sup_panel .butt_filter {
+    position: relative;
+    background: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: .3s;
+}
+
+.sup_panel .butt_filter svg {
+    width: 20px;
+    height: 20px;
+}
+
+.no-episodes {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.no-episodes img {
+    width: 40px;
+    margin-right: 20px;
+}
+
+.no-episodes div p:nth-child(1) {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    overflow: hidden;
+    overflow-wrap: normal;
+    padding: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: normal;
+    word-wrap: break-word;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-transform: none;
+    margin: 0;
+}
+
+.no-episodes div p:nth-child(2) {
+    font-size: 14px;
+    color: #ababab;
+    font-weight: 600;
+    line-height: 1rem;
+    text-transform: none;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    opacity: var(--v-list-item-subtitle-opacity, var(--v-medium-emphasis-opacity));
+    overflow: hidden;
+    overflow-wrap: break-word;
+    padding: 0;
+    text-overflow: ellipsis;
+    word-break: normal;
+    margin: 0;
+    margin-top: 10px;
+}
+
+.group_container {
+    position: fixed;
+    padding: 15px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 500;
+    border-radius: 5px 5px 0px 0px;
+}
+
+.el_group_container {
+    padding: 0 16px;
+    height: 34px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: #fff;
+    transition: .3s;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    white-space: nowrap;
+    
+}
+
+.el_group_container:hover {
+    background-color: rgba(102, 102, 102, 0.2);
+}
+
+.avtive_el_group_container {
+    background-color: #ffffff !important;
+    color: black;
+}
+
+.info-section {
+    width: calc(100% - 20px);
+    margin: 0px 10px;
+    margin-top: 80px;
+}
+
+.info-section_el {
+    display: flex;
+    color: #757575 !important;
+    font-size: 13px !important;
+    padding: 3px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.info-section_el_span {
+    min-width: 250px;
+}
+
+.info-section_el_api {
+    color: #fff !important;
+}
+
+.image-cont {
+    width: calc(100% - 328px);
+    padding: 0px 149px;
+}
+
+.image-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--min-card-width), 1fr));
+    padding: 15px;
+    justify-content: start;
+    gap: 16px;
+    border-radius: 20px;
+    width: 100%;
+}
+
+.image-section_el {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 314 / 175;
+    border-radius: 20px;
+    transition: .3s;
+    cursor: pointer;
+    background: #3a3a3a;
+}
+
+.related-cont {
+    width: calc(100% - 20px);
+    padding: 0px 10px;
+    margin-top: 80px;
+}
+
+.related-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--min-card-width), 1fr));
+    /* padding: 15px; */
+    justify-content: start;
+    gap: 16px;
+    border-radius: 10px;
+    width: 100%;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.age-confirm-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  .age-confirm-content {
+    padding: 20px;
+    border-radius: 5px;
+    max-width: 400px;
+    width: 90%;
+    background-color: #353535;
+    font-family: "Roboto", sans-serif !important;
+  }
+  
+  .age-confirm-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .age-confirm-content h3 {
+    margin-top: 0px;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 0px;
+    color: #ffffff;
+  }
+
+  .age-confirm-content p {
+    margin-top: 8px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    color: #bbb;
+  }
+  
+  .age-confirm-buttons button {
+    padding: 0 16px;
+    height: 37px;
+    border: none;
+    font-size: 12px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  
+  .age-confirm-buttons button:first-child {
+    background-color: rgba(102, 102, 102, 0.2);
+    color: #ffffff;
+  }
+  
+  .age-confirm-buttons button:last-child {
+    background-color: #ffffff;
+    color: black;
+  }
+
+  .Banner_text {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header_info_block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0px 0px 0px;
+  }
+
+  .Banner_text .info {
+    color: #ffffffcc;
+    margin-top: 10px;
+  }
+
+  .Banner_text .info .genre {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    color: white;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .Banner_text .info .genre span {
+    width: fit-content;
+  }
+
+  .Banner_text .info .genre-all {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #acacac;
+    align-items: center;
+    flex-wrap: wrap;
+    background-color: #1f1f1f;
+    border-radius: 5px;
+    padding: 10px;
+  }
+
+  .Banner_text .info .genre-all span {
+    white-space: nowrap;
+  }
+
+  .Banner_text .info .genre .hard_score_bigbanner {
+    background-color: #1db954;
+    font-size: 12px;
+    padding: 5px 7px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+  }
+
+  .Banner_text .info .genre .high_score_bigbanner {
+    background-color: #1db954;
+    color: black;
+    font-size: 12px;
+    padding: 5px 7px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .Banner_text .info .genre .low_score_bigbanner {
+    background-color: rgba(126, 126, 126, 0.5);
+    font-size: 12px;
+    padding: 5px 7px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .episodes-loading {
+    position: relative;
+    margin-top: 70px;
+  }
+
+
+
+
+
+
+
+
+.comments-section {
+  width: calc(100% - 20px);
+  margin: 0px 10px;
+  margin-top: 80px;
+}
+
+.comment-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+}
+
+.comment-form textarea {
+  width: calc(100%) !important;
+  min-height: 70px;
+  max-height: 240px;
+  padding: 16px;
+  border-radius: 5px;
+  background: #1f1f1f;
+  color: #fff;
+  font-family: inherit;
+  outline: none !important;
+  border: none;
+  font-size: 14px;
+}
+
+.comment-form-button {
+  margin-top: 15px;
+  background: #ffffff;
+  border: none;
+  border-radius: 50px;
+  color: rgb(0, 0, 0);
+  font-family: "Roboto", sans-serif;
+  padding: 0 16px;
+  height: 34px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.comment-form-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.comment-auth-notice,
+.no-comments {
+  text-align: center;
+  padding: 2rem;
+  color: #aaa;
+  border-radius: 20px;
+}
+
+.comments-list {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.comment-item {
+  padding: 0.8rem 1.2rem;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+
+.comment-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.comment-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.comment-author {
+  font-weight: 600;
+  color: #fff;
+}
+
+.comment-date {
+  font-size: 0.82rem;
+  color: #aaa;
+}
+
+.comment-text {
+  line-height: 1.5;
+  color: #ddd;
+}
+
+.anime-container-bottom {
+    display: flex;
+    align-items: center;
+    margin: 0px 149px;
+    margin-top: 13px;
+    gap: 40px;
+}
+
+.anime-elt-new-butt-watch-history {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.continue-watch-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    font-size: 12px;
+    height: 34px;
+    font-weight: 500;
+    font-family: "Roboto", sans-serif;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    gap: 5px;
+    transition: .3s;
+    filter: drop-shadow(0px 0px 10px black);
+}
+
+.continue-watch-button:hover {
+    background-color: #ababab;
+}

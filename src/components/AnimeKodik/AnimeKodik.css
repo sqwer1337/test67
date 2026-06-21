@@ -1,0 +1,111 @@
+.anime-kodik-iframe-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  overflow: hidden;
+}
+
+.anime-kodik-iframe {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 40px);
+  background-color: black;
+  margin-top: 40px;
+}
+
+.android .mobile .landscape .csspointerevents .movie-panel, .serial-panel {
+  top: 30px !important;
+}
+
+
+
+
+
+
+
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: none;
+    width: 100%;
+    height: 100%;
+    z-index: 999;
+  }
+  
+  .modal-content {
+    background-color: rgb(0, 0, 0);
+    color: #fff;
+    border-radius: 5px;
+    width: 350px;
+    position: absolute;
+    bottom: 160px;
+    margin-left: 10px;
+  }
+
+  .modal-content_top {
+    padding-top: 3px;
+    padding-bottom: 1px;
+    padding-left: 24px;
+    padding-right: 24px;
+    font-size: 15px;
+    font-weight: 800;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  
+  .modal-episode-list {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    max-height: 336px;
+    overflow-y: auto;
+  }
+  
+  .episode-card {
+    display: flex;
+    padding: 10px;
+    gap: 10px;
+    align-items: center;
+    transition: .3s;
+  }
+
+  .episode-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  
+  .episode-card img {
+    width: 128px;
+    height: 72px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .episode-info p {
+    margin: 0;
+    font-weight: 800;
+  }
+
+  .episode-info .qualities {
+    margin-top: 12px;
+  }
+  
+  .quality-chip {
+    padding: 2px 4px;
+    font-size: 11px;
+    border-radius: 4px;
+    margin-right: 4px;
+    font-weight: 800;
+    border: 2px solid #3b3c3d;
+    color: white;
+  }
+
+  .quality-chip.quality-4k {
+    color: #feb42d;
+  }

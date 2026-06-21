@@ -1,0 +1,51 @@
+.error_block_el {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 330px;
+    max-width: 330px;
+    min-width: 330px;
+    display: flex;
+    justify-content: center;
+}
+
+.maskot {
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+.error_block_el_info {
+    position: absolute;
+    top: 20px;
+    width: 200px;
+    height: 110px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+}
+
+.error_block_el_h1 {
+    font-size: 16px;
+    color: black;
+    font-weight: 600;
+    cursor: default; 
+}
+
+.error_block_el_info span {
+    font-size: 14px;
+    color: black;
+    font-weight: 600;
+    cursor: default; 
+}
+
+.error_block_butt {
+    margin-top: 10px;
+    font-size: 15px;
+    color: #000000;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration:underline;
+}
